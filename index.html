@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОНТЕНТ-ЗАВОД — КП для строительной компании</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0d0f;
+    --ink:#f2efe9;
+    --paper:#eae6dd;
+    --paper-ink:#111114;
+    --accent:#d8ff3e;
+    --muted:#8b8b93;
+    --card:#17171b;
+    --line:#2a2a30;
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  /* ── NAV ─────────────────────────── */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:10px 20px;font-weight:600;font-size:14px;color:var(--ink);
+    text-decoration:none;transition:.25s;background:transparent;cursor:pointer;
+  }
+  .pill:hover{background:var(--ink);color:var(--bg)}
+  .logo{font-family:'Unbounded';font-weight:900;font-size:22px;letter-spacing:.02em}
+  .navgroup{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ── HERO ─────────────────────────── */
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+  .hero h1{font-size:clamp(52px,9.2vw,148px)}
+  .hero h1 .l2{display:block;color:var(--accent)}
+  .hero-side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:18px}
+  .hero-side .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .hero-side blockquote{font-size:20px;font-weight:700;line-height:1.35}
+  .hero-sub{max-width:520px;color:var(--muted);font-size:17px;margin-top:22px}
+  .hero-sub b{color:var(--ink)}
+  .cta{
+    display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);
+    border-radius:999px;padding:16px 28px;font-weight:800;font-size:15px;text-transform:uppercase;
+    letter-spacing:.06em;text-decoration:none;transition:.25s;border:none;cursor:pointer;
+  }
+  .cta:hover{background:var(--accent);color:#111}
+  .cta .arr{width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:16px;transition:.25s}
+  .cta:hover .arr{background:#111;color:var(--accent)}
+  .price-big{font-family:'Unbounded';font-weight:900;font-size:clamp(30px,4vw,52px);color:var(--ink)}
+  .price-big span{font-size:.45em;color:var(--muted);font-weight:700}
+
+  /* ── MARQUEE ─────────────────────── */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin:56px 0 0;background:#101014}
+  .marquee-track{display:flex;gap:0;white-space:nowrap;animation:mq 28s linear infinite;width:max-content}
+  .marquee-item{font-family:'Unbounded';font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.12em;padding:16px 26px;color:var(--ink)}
+  .marquee-item i{color:var(--accent);font-style:normal;margin-right:26px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ── SECTIONS COMMON ─────────────── */
+  section{padding:90px 0 0}
+  .sec-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:18px}
+  h2.display{font-size:clamp(34px,5.4vw,72px);margin-bottom:14px}
+  h2 .acc{color:var(--accent)}
+  .sec-note{color:var(--muted);max-width:640px;font-size:17px}
+
+  /* ── AUDIENCE SPLIT ──────────────── */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+  .split-card{border-radius:var(--radius);padding:34px;border:1px solid var(--line);background:var(--card)}
+  .split-card.she{background:linear-gradient(160deg,#1d1522,#151318)}
+  .split-card.he{background:linear-gradient(160deg,#121a17,#131316)}
+  .split-card h3{font-family:'Unbounded';font-weight:700;font-size:24px;text-transform:uppercase;margin-bottom:8px}
+  .split-card .who{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:16px}
+  .split-card p{color:#c9c6bf;font-size:16px}
+  .split-card ul{margin-top:16px;list-style:none}
+  .split-card li{padding:10px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+  .split-card li::before{content:"◆";color:var(--accent);margin-right:12px;font-size:11px}
+  .split-foot{grid-column:1/-1;text-align:center;padding:26px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink);font-weight:700;font-size:18px}
+  .split-foot em{color:var(--accent);font-style:normal}
+
+  /* ── WHAT'S INCLUDED ─────────────── */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:#3d3d46}
+  .card .num{font-family:'Unbounded';font-weight:900;font-size:15px;color:var(--accent);margin-bottom:16px}
+  .card h3{font-family:'Unbounded';font-weight:700;font-size:17px;text-transform:uppercase;margin-bottom:10px;line-height:1.25}
+  .card p{color:var(--muted);font-size:14.5px}
+  .card .vol{margin-top:16px;display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+
+  /* ── VIDEO EXAMPLES ──────────────── */
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;max-width:980px}
+  .reel{position:relative}
+  .phone{
+    position:relative;border-radius:26px;overflow:hidden;background:#000;
+    border:1px solid var(--line);aspect-ratio:9/16;cursor:pointer;
+  }
+  .phone video{width:100%;height:100%;object-fit:cover;display:block}
+  .phone .play{
+    position:absolute;inset:0;display:grid;place-items:center;transition:.25s;background:rgba(0,0,0,.18);
+  }
+  .phone .play span{
+    width:64px;height:64px;border-radius:50%;background:var(--ink);color:#111;
+    display:grid;place-items:center;font-size:22px;padding-left:4px;transition:.25s;
+  }
+  .phone:hover .play span{background:var(--accent);transform:scale(1.06)}
+  .phone.playing .play{opacity:0;pointer-events:none}
+  .reel-cap{margin-top:14px}
+  .reel-cap b{display:block;font-family:'Unbounded';font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em}
+  .reel-cap span{color:var(--muted);font-size:13px}
+
+  /* ── WEEK GRID ───────────────────── */
+  .week{margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .week-row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+  .week-row:first-child{border-top:none}
+  .week-row .k{padding:22px;background:#101014;font-family:'Unbounded';font-weight:700;font-size:13px;text-transform:uppercase;color:var(--accent);letter-spacing:.05em;display:flex;align-items:center}
+  .week-row .v{padding:22px;font-size:15.5px}
+  .week-row .v b{color:var(--ink)}
+  .week-row .v span{color:var(--muted)}
+
+  /* ── FUNNEL ──────────────────────── */
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:44px;align-items:stretch}
+  .fstep{padding:26px 20px;border:1px solid var(--line);background:var(--card);position:relative}
+  .fstep:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+  .fstep:last-child{border-radius:0 var(--radius) var(--radius) 0;background:linear-gradient(160deg,#232614,#171812);border-color:#3a3f1e}
+  .fstep+.fstep{border-left:none}
+  .fstep .fn{font-family:'Unbounded';font-weight:900;font-size:13px;color:var(--accent);margin-bottom:12px}
+  .fstep h4{font-size:15px;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}
+  .fstep p{font-size:13.5px;color:var(--muted)}
+  .funnel-note{margin-top:20px;color:var(--muted);font-size:15px;max-width:720px}
+  .funnel-note b{color:var(--accent)}
+
+  /* ── PAPER / PRICE ───────────────── */
+  .paper{background:var(--paper);color:var(--paper-ink);margin-top:100px;padding:90px 0}
+  .paper .sec-label{color:#77736a}
+  .paper h2{font-size:clamp(38px,6vw,84px)}
+  .paper-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;margin-top:30px}
+  .paper p.lead{font-size:18px;color:#3c3a35;max-width:560px}
+  .price-card{background:#111114;color:var(--ink);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:18px}
+  .price-card .display{font-size:clamp(40px,4.6vw,64px)}
+  .price-card .per{color:var(--muted);font-weight:600}
+  .price-card ul{list-style:none;margin:6px 0 10px}
+  .price-card li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600}
+  .price-card li::before{content:"✓";color:var(--accent);margin-right:12px;font-weight:900}
+
+  footer{padding:46px 0 60px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer .logo{color:var(--ink)}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .reels{grid-template-columns:1fr 1fr}
+    .funnel{grid-template-columns:1fr;gap:0}
+    .fstep{border-radius:0!important;border-left:1px solid var(--line)!important;border-top:none}
+    .fstep:first-child{border-radius:var(--radius) var(--radius) 0 0!important;border-top:1px solid var(--line)}
+    .fstep:last-child{border-radius:0 0 var(--radius) var(--radius)!important}
+    .paper-grid{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .cards{grid-template-columns:1fr}
+    .reels{grid-template-columns:1fr 1fr}
+    .week-row{grid-template-columns:1fr}
+    .week-row .k{padding-bottom:6px}
+    .week-row .v{padding-top:6px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="navgroup">
+      <a class="pill" href="#included">Что входит</a>
+      <a class="pill" href="#works">Примеры</a>
+    </div>
+    <div class="logo">КОНТЕНТ·ЗАВОД</div>
+    <div class="navgroup">
+      <a class="pill" href="#funnel">Воронка</a>
+      <a class="pill" href="#price">Цена</a>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="display">Контент<span class="l2">→ заявки</span></h1>
+        <p class="hero-sub">Система продвижения строительной компании: <b>12 рилсов</b> и <b>8 постов</b> в месяц, красивый профиль, Telegram-канал с репостом в MAX и <b>бот, который доводит подписчика до заявки</b> и передаёт менеджеру.</p>
+        <div style="margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <a class="cta" href="#price">Смотреть пакет <span class="arr">→</span></a>
+          <div class="price-big">110 000 ₽ <span>/ мес</span></div>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="tag">#Суть</div>
+        <blockquote>«Вы строите дома. Мы строим поток заявок из соцсетей — снимаем, монтируем, ведём и превращаем подписчиков в клиентов».</blockquote>
+        <div class="tag" style="margin-top:auto">Инстаграм · Telegram · MAX</div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-item"><i>◆</i>Съёмка</div><div class="marquee-item"><i>◆</i>Сценарии</div><div class="marquee-item"><i>◆</i>Монтаж</div><div class="marquee-item"><i>◆</i>Рилсы 3/нед</div><div class="marquee-item"><i>◆</i>ТГ-канал</div><div class="marquee-item"><i>◆</i>Репост в MAX</div><div class="marquee-item"><i>◆</i>Бот-воронка</div><div class="marquee-item"><i>◆</i>База клиентов</div>
+      <div class="marquee-item"><i>◆</i>Съёмка</div><div class="marquee-item"><i>◆</i>Сценарии</div><div class="marquee-item"><i>◆</i>Монтаж</div><div class="marquee-item"><i>◆</i>Рилсы 3/нед</div><div class="marquee-item"><i>◆</i>ТГ-канал</div><div class="marquee-item"><i>◆</i>Репост в MAX</div><div class="marquee-item"><i>◆</i>Бот-воронка</div><div class="marquee-item"><i>◆</i>База клиентов</div>
+    </div>
+  </div>
+</header>
+
+<!-- AUDIENCE -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Наша философия</div>
+    <h2 class="display">Дом покупают <span class="acc">двое</span></h2>
+    <p class="sec-note">Решение о стройке принимает пара. Поэтому контент бьёт в две цели одновременно — и в эмоцию, и в расчёт.</p>
+    <div class="split">
+      <div class="split-card she">
+        <div class="who">Цель №1 — она</div>
+        <h3>Влюбляется в картинку</h3>
+        <p>Свет, интерьеры, терраса, кухня-гостиная, «жизнь в этом доме». Она сохраняет рилс и отправляет мужу: «хочу так».</p>
+        <ul>
+          <li>Эстетичные обзоры готовых домов</li>
+          <li>До / после</li>
+          <li>Сдача объекта — эмоция владельцев</li>
+        </ul>
+      </div>
+      <div class="split-card he">
+        <div class="who">Цель №2 — он</div>
+        <h3>Проверяет практичность</h3>
+        <p>Материалы, узлы, сметы, тепловизор. Он смотрит и делает вывод: «эти шарят, не обманут».</p>
+        <ul>
+          <li>Смета vs факт — реальные цифры</li>
+          <li>Разборы материалов и скрытых работ</li>
+          <li>Как проверить подрядчика</li>
+        </ul>
+      </div>
+      <div class="split-foot">Она «продаёт» дом ему → он проверяет вас по контенту → <em>заявка приходит от семьи, готовой к разговору</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED -->
+<section id="included">
+  <div class="wrap">
+    <div class="sec-label">Пакет за 110 000 ₽ / мес</div>
+    <h2 class="display">Что входит</h2>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>Сценарии</h3><p>Хук, структура, призыв — каждый рилс под конкретную боль клиента: цена, сроки, страх обмана, красота дома.</p><div class="vol">12 сценариев / мес</div></div>
+      <div class="card"><div class="num">02</div><h3>Съёмка</h3><p>Выезд на объекты и съёмка с руководителем и командой. Пачкой: за один день снимаем контент на неделю.</p><div class="vol">5 съёмочных дней / мес</div></div>
+      <div class="card"><div class="num">03</div><h3>Монтаж</h3><p>Динамичная нарезка, субтитры, цифры на экране, трендовые звуки, цветокор. Стиль — как в примерах ниже.</p><div class="vol">12 рилсов / мес</div></div>
+      <div class="card"><div class="num">04</div><h3>Ведение Инстаграм</h3><p>Красивый визуал ленты, оформление профиля, хайлайты, сторис-поддержка, ответы в директ.</p><div class="vol">Профиль под ключ</div></div>
+      <div class="card"><div class="num">05</div><h3>Telegram + MAX</h3><p>Отдельный контент для ТГ-канала: экспертные посты и закулисье строек. Автоматический репост в MAX.</p><div class="vol">8 постов / мес</div></div>
+      <div class="card"><div class="num">06</div><h3>Бот и база</h3><p>Бот принимает заявку, задаёт 3 вопроса и передаёт менеджеру. База подписчиков греется рассылкой — никто не теряется.</p><div class="vol">Воронка под ключ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-label">Примеры съёмок и работ</div>
+    <h2 class="display">Так это <span class="acc">выглядит</span></h2>
+    <p class="sec-note">Нажмите на видео, чтобы посмотреть. Съёмка, монтаж, подача — наш продакшн.</p>
+    <div class="reels">
+      <div class="reel">
+        <div class="phone" data-video>
+          <video src="media/knyazeva.mp4" poster="media/knyazeva-poster.jpg" preload="metadata" playsinline loop></video>
+          <div class="play"><span>▶</span></div>
+        </div>
+        <div class="reel-cap"><b>Рилс · Князева</b><span>Лайфстайл-подача, эмоция в кадре</span></div>
+      </div>
+      <div class="reel">
+        <div class="phone" data-video>
+          <video src="media/maks.mp4" poster="media/maks-poster.jpg" preload="metadata" playsinline loop></video>
+          <div class="play"><span>▶</span></div>
+        </div>
+        <div class="reel-cap"><b>Рилс · Макс</b><span>Вставка-шортс, репортажный формат</span></div>
+      </div>
+      <div class="reel">
+        <div class="phone" data-video>
+          <video src="media/razbor.mp4" poster="media/razbor-poster.jpg" preload="metadata" playsinline loop></video>
+          <div class="play"><span>▶</span></div>
+        </div>
+        <div class="reel-cap"><b>Рилс · Разбор</b><span>Экспертный формат «правильно / нет»</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Контент-система</div>
+    <h2 class="display">Неделя <span class="acc">по формуле</span></h2>
+    <div class="week">
+      <div class="week-row"><div class="k">Рилс №1 · для неё</div><div class="v"><b>Картинка:</b> обзор готового дома, свет, интерьер, терраса. <span>Цель — сохранение и «отправить мужу».</span></div></div>
+      <div class="week-row"><div class="k">Рилс №2 · для него</div><div class="v"><b>Практичность:</b> материалы, смета vs факт, тепловизор, скрытые работы. <span>Цель — доверие: «эти не обманут».</span></div></div>
+      <div class="week-row"><div class="k">Рилс №3 · охват</div><div class="v"><b>Залётный:</b> «сколько стоит дом в 2026», таймлапс 90 дней, реакция владельцев на сдаче. <span>Цель — новые подписчики.</span></div></div>
+      <div class="week-row"><div class="k">ТГ-пост №1</div><div class="v"><b>Экспертный:</b> договор, эскроу, «ждать ставку или строить». <span>Греет тех, кто уже думает о стройке.</span></div></div>
+      <div class="week-row"><div class="k">ТГ-пост №2</div><div class="v"><b>Живой:</b> фотоотчёт с объекта, закулисье, кейс. <span>Показывает: фирма реально строит каждый день. Репост в MAX.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section id="funnel">
+  <div class="wrap">
+    <div class="sec-label">Куда ведёт контент</div>
+    <h2 class="display">Воронка <span class="acc">до менеджера</span></h2>
+    <div class="funnel">
+      <div class="fstep"><div class="fn">01</div><h4>Рилс / пост</h4><p>Человек видит контент и переходит по призыву.</p></div>
+      <div class="fstep"><div class="fn">02</div><h4>Бот</h4><p>Выдаёт полезность: чек-лист проверки подрядчика или расчёт дома.</p></div>
+      <div class="fstep"><div class="fn">03</div><h4>3 вопроса</h4><p>Участок? Бюджет? Когда планируете старт?</p></div>
+      <div class="fstep"><div class="fn">04</div><h4>Менеджеру</h4><p>Горячая заявка уходит менеджеру с ответами — звонок по делу, не вхолодную.</p></div>
+      <div class="fstep"><div class="fn">05</div><h4>База</h4><p>Кто «пока думает» — остаётся в базе и греется рассылкой до сезона.</p></div>
+    </div>
+    <p class="funnel-note">Те, кто «ждёт ставок», не теряются: база дозревает 3–6 месяцев и <b>возвращается заявками без затрат на рекламу</b>.</p>
+  </div>
+</section>
+
+<!-- PRICE -->
+<div class="paper" id="price">
+  <div class="wrap">
+    <div class="sec-label">Предложение</div>
+    <h2 class="display">Меньше слов — больше заявок</h2>
+    <div class="paper-grid">
+      <div>
+        <p class="lead">Вы получаете не «посты», а работающую систему: контент приводит людей, бот превращает их в заявки, менеджер получает клиента с ответами на ключевые вопросы. Всё производство — на нас.</p>
+        <p class="lead" style="margin-top:16px">Старт — в течение недели после подписания: снимаем первый съёмочный день и запускаем профиль, канал и бота.</p>
+      </div>
+      <div class="price-card">
+        <div><div class="display">110 000 ₽</div><div class="per">в месяц, всё включено</div></div>
+        <ul>
+          <li>12 рилсов: сценарий, съёмка, монтаж</li>
+          <li>Ведение Инстаграм: визуал, сторис, директ</li>
+          <li>ТГ-канал: 8 постов + репост в MAX</li>
+          <li>Бот-воронка + база + передача менеджеру</li>
+          <li>5 съёмочных дней на объектах</li>
+        </ul>
+        <a class="cta" href="#" style="justify-content:center">Обсудить запуск <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div class="logo">КОНТЕНТ·ЗАВОД</div>
+    <div>КП для строительной компании · 2026</div>
+  </footer>
+</div>
+
+<script>
+  const phones = document.querySelectorAll('[data-video]');
+  phones.forEach(ph => {
+    const v = ph.querySelector('video');
+    ph.addEventListener('click', () => {
+      if (v.paused) {
+        phones.forEach(o => { const ov = o.querySelector('video'); if (ov !== v) { ov.pause(); o.classList.remove('playing'); } });
+        v.play(); ph.classList.add('playing');
+      } else {
+        v.pause(); ph.classList.remove('playing');
+      }
+    });
+    v.addEventListener('ended', () => ph.classList.remove('playing'));
+  });
+</script>
+</body>
+</html>
